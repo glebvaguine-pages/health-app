@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrei's Life App</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=zodiak@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS CUSTOM PROPERTIES ========== */
+:root {
+  /* Color palette — earthy greens & warm neutrals */
+  --color-bg: #FAF8F3;
+  --color-surface: #F4F1EA;
+  --color-surface-alt: #EDE9E0;
+  --color-border: #D6CFBF;
+  --color-border-light: #E8E2D6;
+  --color-text: #2D2B26;
+  --color-text-secondary: #6B6760;
+  --color-text-muted: #9B9690;
+  --color-accent: #7BA37E;
+  --color-accent-hover: #628A65;
+  --color-accent-light: #E8F0E8;
+  --color-accent-soft: #C6DABC;
+  --color-warm: #C4956A;
+  --color-warm-light: #F5EBE0;
+  --color-danger: #C27070;
+  --color-danger-light: #F5E0E0;
+  --color-success: #7BA37E;
+  --color-success-light: #E8F0E8;
+
+  /* Typography */
+  --font-display: 'Zodiak', 'Georgia', serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(45,43,38,0.06);
+  --shadow-md: 0 4px 12px rgba(45,43,38,0.08);
+  --shadow-lg: 0 8px 24px rgba(45,43,38,0.10);
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2rem; font-weight: 500; }
+h2 { font-size: 1.6rem; font-weight: 500; color: var(--color-text); }
+h3 { font-size: 1.25rem; font-weight: 500; }
+
+p { margin-bottom: var(--space-md); }
+a { color: var(--color-accent-hover); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ========== LAYOUT ========== */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+section {
+  padding: var(--space-2xl) 0;
+}
+
+/* ========== NAV ========== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 243, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.nav-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 64px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin-right: var(--space-sm);
+}
+
+.nav-link {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: var(--color-accent-hover);
+  background: var(--color-accent-light);
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ========== DASHBOARD ========== */
+.dashboard-hero {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-lg);
+}
+
+.welcome-text {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+}
+
+.date-text {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  margin-bottom: var(--space-xl);
+}
+
+/* Progress bar */
+.progress-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-xl);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.progress-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.day-counter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.counter-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: white;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.counter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+.counter-value {
+  font-weight: 700;
+  font-size: 17px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.progress-bar-bg {
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  height: 12px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-soft), var(--color-accent));
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+  min-width: 4px;
+}
+
+/* Priority cards */
+.priority-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 520px) {
+  .priority-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.priority-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.priority-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.priority-icon {
+  font-size: 2.4rem;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.priority-label {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+}
+
+.priority-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* ========== WEEKLY PLAN ========== */
+.week-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: var(--space-xs);
+}
+
+.week-tabs::-webkit-scrollbar { display: none; }
+
+.week-tab {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: white;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.week-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-hover);
+}
+
+.week-tab.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.week-theme {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  color: var(--color-accent-hover);
+}
+
+.day-card {
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.day-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.day-header {
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  min-height: 56px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.day-header:active {
+  background: var(--color-surface);
+}
+
+.day-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.day-badge {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+.day-chevron {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+}
+
+.day-card.expanded .day-chevron {
+  transform: rotate(180deg);
+}
+
+.day-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.day-card.expanded .day-content {
+  max-height: 600px;
+}
+
+.day-tasks {
+  padding: 0 var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Checkboxes */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.task-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  margin-top: 1px;
+  background: white;
+}
+
+.task-checkbox:hover {
+  border-color: var(--color-accent);
+}
+
+.task-checkbox:checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.task-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.task-label {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  padding-top: 2px;
+}
+
+.task-item.checked .task-label {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* ========== WHAT'S WORKING ========== */
+.working-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.working-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+}
+
+.working-check {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.working-text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.working-text strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.working-text span {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* ========== SCIENCE CORNER ========== */
+.section-intro {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+}
+
+.accordion-item {
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.accordion-header {
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  min-height: 56px;
+  user-select: none;
+  -webkit-user-select: none;
+  gap: var(--space-md);
+}
+
+.accordion-header:active {
+  background: var(--color-surface);
+}
+
+.accordion-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.accordion-chevron {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.accordion-item.expanded .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.accordion-item.expanded .accordion-body {
+  max-height: 800px;
+}
+
+.accordion-content {
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.stat-item {
+  padding: var(--space-sm) 0;
+  padding-left: var(--space-lg);
+  position: relative;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.stat-highlight {
+  color: var(--color-accent-hover);
+  font-weight: 600;
+}
+
+.stat-warning {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* ========== FOOD IDEAS ========== */
+.food-section {
+  margin-bottom: var(--space-xl);
+}
+
+.food-section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 520px) {
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.food-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+}
+
+.food-card.eat-more {
+  border-left: 3px solid var(--color-accent);
+}
+
+.food-card.reduce {
+  border-left: 3px solid var(--color-warm);
+}
+
+.food-emoji {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.food-info strong {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.food-info span {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.footer a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: var(--color-text-secondary);
+}
+
+/* ========== SECTION HEADINGS ========== */
+.section-header {
+  margin-bottom: var(--space-xl);
+}
+
+.section-header h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.section-header p {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  h1, .welcome-text { font-size: 1.75rem; }
+  h2 { font-size: 1.4rem; }
+  .container { padding: 0 var(--space-md); }
+  section { padding: var(--space-xl) 0; }
+  .nav-inner { padding: 0 var(--space-md); }
+  .card, .progress-card { padding: var(--space-md); }
+  .day-tasks { padding: 0 var(--space-md) var(--space-md); }
+  .accordion-content { padding: 0 var(--space-md) var(--space-md); }
+  .working-item, .food-card { padding: var(--space-md); }
+}
+
+/* ========== UTILITIES ========== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* Divider between sections */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--color-border-light);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <svg class="nav-logo" viewBox="0 0 36 36" fill="none" aria-label="Andrei's Life App logo">
+      <circle cx="18" cy="18" r="16" fill="#E8F0E8" stroke="#7BA37E" stroke-width="1.5"/>
+      <path d="M18 8C18 8 10 16 10 22a8 8 0 0 0 16 0c0-6-8-14-8-14z" fill="#7BA37E" opacity="0.8"/>
+      <path d="M18 12c0 0-5 5.5-5 9a5 5 0 0 0 10 0c0-3.5-5-9-5-9z" fill="#A8CDA3" opacity="0.6"/>
+      <line x1="18" y1="16" x2="18" y2="26" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M18 19c2-1.5 3.5-1 4 0" stroke="white" stroke-width="1" stroke-linecap="round" fill="none"/>
+      <path d="M18 22c-2-1.5-3-1-3.5 0" stroke="white" stroke-width="1" stroke-linecap="round" fill="none"/>
+    </svg>
+    <a href="#dashboard" class="nav-link active">Dashboard</a>
+    <a href="#weekly" class="nav-link">Weekly Plan</a>
+    <a href="#working" class="nav-link">What's Working</a>
+    <a href="#science" class="nav-link">Science</a>
+    <a href="#food" class="nav-link">Food Ideas</a>
+  </div>
+</nav>
+
+<!-- ========== DASHBOARD ========== -->
+<section id="dashboard" class="dashboard-hero">
+  <div class="container">
+    <h1 class="welcome-text">Welcome, Andrei</h1>
+    <p class="date-text" id="todayDate"></p>
+
+    <!-- 30-Day Progress -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span class="progress-title">30-Day Health Focus</span>
+        <div class="day-counter">
+          <button class="counter-btn" onclick="updateDays(-1)" aria-label="Decrease days">−</button>
+          <span class="counter-value" id="dayCount">0 / 30 days</span>
+          <button class="counter-btn" onclick="updateDays(1)" aria-label="Increase days">+</button>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Priority Cards -->
+    <div class="priority-grid">
+      <div class="priority-card">
+        <span class="priority-icon">🌙</span>
+        <div class="priority-label">Fix Sleep</div>
+        <p class="priority-desc">Your biggest gap — better sleep transforms everything</p>
+      </div>
+      <div class="priority-card">
+        <span class="priority-icon">💪</span>
+        <div class="priority-label">Add Exercise</div>
+        <p class="priority-desc">Push past 3 hrs/week vigorous for maximum benefit</p>
+      </div>
+      <div class="priority-card">
+        <span class="priority-icon">🥬</span>
+        <div class="priority-label">Eat More Veggies</div>
+        <p class="priority-desc">Increase anti-inflammatory and cruciferous meals</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== WEEKLY PLAN ========== -->
+<section id="weekly">
+  <div class="container">
+    <div class="section-header">
+      <h2>Weekly Plan</h2>
+      <p>Your 4-week step-by-step guide. Tap a day to see your tasks.</p>
+    </div>
+
+    <!-- Week Tabs -->
+    <div class="week-tabs" role="tablist">
+      <button class="week-tab active" onclick="switchWeek(1)" role="tab" aria-selected="true">Week 1</button>
+      <button class="week-tab" onclick="switchWeek(2)" role="tab" aria-selected="false">Week 2</button>
+      <button class="week-tab" onclick="switchWeek(3)" role="tab" aria-selected="false">Week 3</button>
+      <button class="week-tab" onclick="switchWeek(4)" role="tab" aria-selected="false">Week 4</button>
+    </div>
+
+    <div id="weekContent"></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== WHAT'S WORKING ========== -->
+<section id="working">
+  <div class="container">
+    <div class="section-header">
+      <h2>What's Working</h2>
+      <p>You're already doing great — keep these habits going.</p>
+    </div>
+
+    <div class="working-grid">
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Active, on-the-go job</strong>
+          <span>Building maintenance keeps your NEAT (non-exercise activity) high all day</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Table tennis 2x/week</strong>
+          <span>Vigorous activity — great for reflexes, coordination, and cardiovascular health</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Fish night weekly</strong>
+          <span>Omega-3 fatty acids from fish are strongly anti-inflammatory</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Coffee with cream</strong>
+          <span>Neutral to beneficial — coffee is associated with lower prostate cancer risk</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>2 glasses wine/week</strong>
+          <span>Ideally red — in the protective range for resveratrol benefits</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Borscht weekly</strong>
+          <span>Beets + cabbage = excellent combination of anti-inflammatory compounds</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Greek yogurt & cottage cheese</strong>
+          <span>Low-fat dairy — no concern. Whole milk is the one to avoid.</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Home-cooked whole foods</strong>
+          <span>The ideal baseline — you control ingredients and preparation</span>
+        </div>
+      </div>
+      <div class="working-item">
+        <span class="working-check">✅</span>
+        <div class="working-text">
+          <strong>Sauna use</strong>
+          <span>Safe and possibly beneficial — promotes circulation and relaxation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== SCIENCE CORNER ========== -->
+<section id="science">
+  <div class="container">
+    <div class="section-header">
+      <h2>Science Corner</h2>
+      <p>The research behind each recommendation. Tap to expand.</p>
+    </div>
+
+    <!-- Exercise & Prostate -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">🏃 Exercise & Prostate</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Vigorous activity is linked to a <span class="stat-highlight">30% lower risk</span> of advanced prostate cancer</div>
+          <div class="stat-item"><span class="stat-highlight">3+ hours/week</span> of vigorous exercise is associated with <span class="stat-highlight">61% lower mortality</span> in prostate cancer patients</div>
+          <div class="stat-item">HIIT performed 3x/week has been shown to significantly lower PSA levels</div>
+          <div class="stat-item">Resistance training is linked to <span class="stat-highlight">33% lower all-cause mortality</span> in cancer survivors</div>
+          <div class="stat-item">Your table tennis sessions count as vigorous activity — adding cardio and resistance training pushes you past key thresholds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep & Hormones -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">😴 Sleep & Hormones</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Poor sleep is associated with <span class="stat-warning">higher odds of high-grade prostate cancer</span></div>
+          <div class="stat-item">Sleep restriction reduces testosterone by <span class="stat-warning">10–15%</span> — equivalent to 10–15 years of aging</div>
+          <div class="stat-item">Elevated cortisol from poor sleep is immunosuppressive, weakening your body's natural defences</div>
+          <div class="stat-item">This is your #1 priority — fixing sleep amplifies the benefits of everything else you're doing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diet & PSA -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">🥗 Diet & PSA</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Mediterranean diet is linked to <span class="stat-highlight">22% reduction</span> in all-cause mortality</div>
+          <div class="stat-item">Lycopene from cooked tomatoes has been shown to lower PSA levels</div>
+          <div class="stat-item">Cruciferous vegetables (cabbage, broccoli, kale) are linked to reduced cancer risk through sulforaphane compounds</div>
+          <div class="stat-item">Coffee at 4+ cups/day is associated with <span class="stat-highlight">59% lower risk</span> of cancer progression</div>
+          <div class="stat-item">Your borscht is a powerhouse — beets, cabbage, and tomatoes in one dish</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intermittent Fasting -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">⏰ Intermittent Fasting</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">An overnight fast of <span class="stat-highlight">11+ hours</span> is linked to <span class="stat-highlight">23% reduced</span> prostate cancer risk</div>
+          <div class="stat-item">The 16:8 fasting pattern is currently being studied in NCI clinical trials for PSA recurrence prevention</div>
+          <div class="stat-item">Start with a 12-hour window (e.g., 7pm–7am) and extend gradually if comfortable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supplements -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">💊 Supplements</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item"><span class="stat-warning">Vitamin E supplementation increases risk by 17%</span> — do NOT supplement</div>
+          <div class="stat-item"><span class="stat-warning">High-dose selenium</span> increases risk of aggressive cancer — avoid supplements</div>
+          <div class="stat-item">Vitamin D: supplement only if clinically deficient (blood test needed)</div>
+          <div class="stat-item"><span class="stat-highlight">Magnesium glycinate is safe</span> and supports sleep quality — 200mg at bedtime recommended</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wine -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">🍷 Wine</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Moderate red wine consumption is linked to <span class="stat-highlight">50% lower risk</span> of progression to lethal disease, attributed to resveratrol</div>
+          <div class="stat-item">Your 2 glasses/week is well within the protective range — no changes needed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dairy -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">🥛 Dairy</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Greek yogurt and cottage cheese showed <span class="stat-highlight">no significant association</span> with increased prostate cancer risk</div>
+          <div class="stat-item"><span class="stat-warning">Whole milk</span> is the concern — linked to <span class="stat-warning">74% higher odds</span> of aggressive cancer</div>
+          <div class="stat-item">Your choices (Greek yogurt & cottage cheese) are fine — keep them</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coffee -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">☕ Coffee</span>
+        <span class="accordion-chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="stat-item">Meta-analysis of 16 cohort studies: higher coffee intake is linked to <span class="stat-highlight">9% lower relative risk</span></div>
+          <div class="stat-item"><span class="stat-highlight">4+ cups/day</span> is associated with <span class="stat-highlight">59% lower risk</span> of cancer progression</div>
+          <div class="stat-item">Your daily coffee habit is working for you — enjoy it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== FOOD IDEAS ========== -->
+<section id="food">
+  <div class="container">
+    <div class="section-header">
+      <h2>Food Ideas</h2>
+      <p>Quick reference for what to eat more of and what to reduce.</p>
+    </div>
+
+    <!-- Eat More -->
+    <div class="food-section">
+      <div class="food-section-title">
+        <span>🟢</span> Eat More
+      </div>
+      <div class="food-grid">
+        <div class="food-card eat-more">
+          <span class="food-emoji">🍅</span>
+          <div class="food-info">
+            <strong>Cooked Tomatoes</strong>
+            <span>Tomato sauce, paste — lycopene is better absorbed when cooked</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🥦</span>
+          <div class="food-info">
+            <strong>Cruciferous Vegetables</strong>
+            <span>Cabbage, kale, broccoli, Brussels sprouts — sulforaphane rich</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🐟</span>
+          <div class="food-info">
+            <strong>Fatty Fish</strong>
+            <span>Salmon, sardines, mackerel — aim for 2–4x per week</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🫐</span>
+          <div class="food-info">
+            <strong>Berries</strong>
+            <span>Blueberries, strawberries, raspberries — add to breakfast yogurt</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🍵</span>
+          <div class="food-info">
+            <strong>Green Tea</strong>
+            <span>2–3 cups daily — rich in catechins and antioxidants</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🍲</span>
+          <div class="food-info">
+            <strong>Borscht</strong>
+            <span>Beets + cabbage + tomatoes — your anti-inflammatory powerhouse</span>
+          </div>
+        </div>
+        <div class="food-card eat-more">
+          <span class="food-emoji">🫘</span>
+          <div class="food-info">
+            <strong>Soy Products</strong>
+            <span>Tofu, soy milk — isoflavones may support prostate health</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reduce -->
+    <div class="food-section">
+      <div class="food-section-title">
+        <span>🟠</span> Reduce
+      </div>
+      <div class="food-grid">
+        <div class="food-card reduce">
+          <span class="food-emoji">🥩</span>
+          <div class="food-info">
+            <strong>Red & Processed Meat</strong>
+            <span>Limit intake — associated with higher inflammation</span>
+          </div>
+        </div>
+        <div class="food-card reduce">
+          <span class="food-emoji">🥛</span>
+          <div class="food-info">
+            <strong>Whole Milk / High-Fat Dairy</strong>
+            <span>Linked to 74% higher odds of aggressive cancer — your yogurt & cottage cheese are fine</span>
+          </div>
+        </div>
+        <div class="food-card reduce">
+          <span class="food-emoji">🧈</span>
+          <div class="food-info">
+            <strong>Saturated & Trans Fats</strong>
+            <span>Reduce fried foods, processed snacks, margarine</span>
+          </div>
+        </div>
+        <div class="food-card reduce">
+          <span class="food-emoji">🍟</span>
+          <div class="food-info">
+            <strong>Processed / Fried Foods</strong>
+            <span>Minimize fast food and heavily processed meals</span>
+          </div>
+        </div>
+        <div class="food-card reduce">
+          <span class="food-emoji">🍺</span>
+          <div class="food-info">
+            <strong>Excess Alcohol</strong>
+            <span>Your 2 glasses of wine per week is perfectly fine — just don't increase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <p>Made with care for Andrei's health journey</p>
+  <p style="margin-top: var(--space-sm);">
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </p>
+</footer>
+
+<script>
+// ========== DATE DISPLAY ==========
+(function() {
+  const now = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('todayDate').textContent = now.toLocaleDateString('en-US', options);
+})();
+
+// ========== DAY COUNTER ==========
+let currentDays = 0;
+
+function updateDays(delta) {
+  currentDays = Math.max(0, Math.min(30, currentDays + delta));
+  document.getElementById('dayCount').textContent = currentDays + ' / 30 days';
+  document.getElementById('progressBar').style.width = (currentDays / 30 * 100) + '%';
+}
+
+// ========== WEEKLY PLAN DATA ==========
+const weekData = {
+  1: {
+    theme: 'Week 1: Sleep Foundation',
+    days: [
+      {
+        name: 'Monday',
+        badge: 'Start here',
+        tasks: [
+          'Set consistent wake time — same time every day, even weekends',
+          'Limit fluids after 7:00 PM',
+          'Begin 30-min wind-down routine before bed (no screens)',
+          'Start magnesium glycinate 200mg at bedtime'
+        ]
+      },
+      {
+        name: 'Tuesday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session (regular schedule)',
+          'Continue wind-down routine',
+          'Magnesium glycinate 200mg at bedtime',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Wednesday',
+        badge: 'Recovery',
+        tasks: [
+          'Keep same wake time as Monday',
+          'Wind-down routine: light stretching + reading',
+          'Magnesium glycinate before bed',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Thursday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session (regular schedule)',
+          'Wind-down routine before bed',
+          'Magnesium glycinate 200mg at bedtime',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Friday',
+        badge: 'Wind down',
+        tasks: [
+          'Maintain wake time — resist sleeping in',
+          'Wind-down routine: warm bath/shower, then reading',
+          'Magnesium glycinate before bed',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Saturday',
+        badge: 'Weekend',
+        tasks: [
+          'Same wake time — this is the hardest part but most important',
+          'Get morning sunlight within 30 min of waking',
+          'Wind-down routine before bed',
+          'Magnesium glycinate at bedtime'
+        ]
+      },
+      {
+        name: 'Sunday',
+        badge: 'Weekend',
+        tasks: [
+          'Same wake time — building the habit',
+          'Review the week: note any sleep improvements',
+          'Prepare for Week 2 by reviewing new additions',
+          'Wind-down routine and magnesium'
+        ]
+      }
+    ]
+  },
+  2: {
+    theme: 'Week 2: Add Movement',
+    days: [
+      {
+        name: 'Monday',
+        badge: 'Resistance',
+        tasks: [
+          'Bodyweight session: push-ups, squats, planks (20 min)',
+          'Continue sleep routine from Week 1',
+          'Magnesium glycinate at bedtime',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Tuesday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          'Sleep wind-down routine',
+          'Magnesium glycinate at bedtime',
+          'Focus on hydrating well during the day (not evening)'
+        ]
+      },
+      {
+        name: 'Wednesday',
+        badge: 'Cardio',
+        tasks: [
+          'Vigorous cardio: brisk walk, cycling, or swim (30–45 min)',
+          'Sleep routine continues',
+          'Magnesium glycinate at bedtime',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Thursday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          'Sleep wind-down routine',
+          'Magnesium glycinate at bedtime',
+          'Limit fluids after 7:00 PM'
+        ]
+      },
+      {
+        name: 'Friday',
+        badge: 'Rest',
+        tasks: [
+          'Active rest: gentle walk or stretching',
+          'Sleep wind-down routine',
+          'Magnesium glycinate at bedtime',
+          'Reflect on how added exercise affects sleep'
+        ]
+      },
+      {
+        name: 'Saturday',
+        badge: 'Weekend',
+        tasks: [
+          'Optional: light activity of your choice',
+          'Same wake time as weekdays',
+          'Morning sunlight for 15–30 min',
+          'Sleep routine continues'
+        ]
+      },
+      {
+        name: 'Sunday',
+        badge: 'Review',
+        tasks: [
+          'Review Week 2: how does the added exercise feel?',
+          'Plan Week 3 nutrition additions',
+          'Sleep routine + magnesium',
+          'Note any changes in sleep quality or energy'
+        ]
+      }
+    ]
+  },
+  3: {
+    theme: 'Week 3: Nutrition Boost',
+    days: [
+      {
+        name: 'Monday',
+        badge: 'Resistance',
+        tasks: [
+          'Bodyweight resistance session (20 min)',
+          'Add berries to breakfast yogurt/cottage cheese',
+          'Drink 2 cups green tea during the day',
+          'Start 12-hour overnight fast (e.g., 7pm–7am)',
+          'Sleep routine + magnesium'
+        ]
+      },
+      {
+        name: 'Tuesday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          'Borscht for lunch or dinner (increase to 2–3x this week)',
+          '2 cups green tea',
+          'Berries with breakfast',
+          'Maintain 12-hour fasting window'
+        ]
+      },
+      {
+        name: 'Wednesday',
+        badge: 'Cardio + Fish',
+        tasks: [
+          'Vigorous cardio (30–45 min)',
+          'Fish night #1 (salmon, sardines, or mackerel)',
+          '2 cups green tea',
+          'Berries with breakfast',
+          '12-hour overnight fast'
+        ]
+      },
+      {
+        name: 'Thursday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          'Borscht for a meal',
+          '2 cups green tea',
+          'Berries with breakfast',
+          '12-hour overnight fast'
+        ]
+      },
+      {
+        name: 'Friday',
+        badge: 'Fish night',
+        tasks: [
+          'Fish night #2 this week',
+          'Extra serving of cruciferous vegetables with dinner',
+          '2 cups green tea',
+          'Berries with breakfast',
+          '12-hour overnight fast'
+        ]
+      },
+      {
+        name: 'Saturday',
+        badge: 'Borscht day',
+        tasks: [
+          'Optional borscht batch cooking for the week',
+          'Try adding cooked tomatoes to a meal',
+          '2 cups green tea',
+          'Same wake time + morning sunlight',
+          '12-hour overnight fast'
+        ]
+      },
+      {
+        name: 'Sunday',
+        badge: 'Review',
+        tasks: [
+          'Review Week 3: how do the nutrition changes feel?',
+          'Plan meals for Week 4 (full integration)',
+          'Continue all sleep and exercise routines',
+          '12-hour overnight fast',
+          'Prepare for adding mindfulness in Week 4'
+        ]
+      }
+    ]
+  },
+  4: {
+    theme: 'Week 4: Full Integration',
+    days: [
+      {
+        name: 'Monday',
+        badge: 'Resistance',
+        tasks: [
+          'Bodyweight resistance session #1 (20 min)',
+          'Begin 5-min mindfulness/breathing exercise (morning or evening)',
+          'All nutrition habits: berries, green tea, 12-hr fast',
+          'Try extending fast to 13 hours if comfortable',
+          'Sleep routine + magnesium'
+        ]
+      },
+      {
+        name: 'Tuesday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          '5-min mindfulness/breathing',
+          'Borscht + berries + green tea',
+          'Overnight fast (13–14 hours if comfortable)',
+          'Sleep routine + magnesium'
+        ]
+      },
+      {
+        name: 'Wednesday',
+        badge: 'Cardio',
+        tasks: [
+          'Vigorous cardio (30–45 min)',
+          '5-min mindfulness/breathing',
+          'Fish night + extra veggies',
+          'Overnight fast continues',
+          'Sleep routine + magnesium'
+        ]
+      },
+      {
+        name: 'Thursday',
+        badge: 'Table tennis',
+        tasks: [
+          'Table tennis session',
+          '5-min mindfulness/breathing',
+          'Borscht + green tea + berries',
+          'Overnight fast continues',
+          'Sleep routine + magnesium'
+        ]
+      },
+      {
+        name: 'Friday',
+        badge: 'Resistance #2',
+        tasks: [
+          'Bodyweight resistance session #2 — congrats, you hit 2x/week!',
+          '5-min mindfulness/breathing',
+          'Fish night #2 this week',
+          'All nutrition habits continue',
+          'Overnight fast + sleep routine'
+        ]
+      },
+      {
+        name: 'Saturday',
+        badge: 'Active rest',
+        tasks: [
+          'Light activity: walk, stretch, or gentle yoga',
+          '5-min mindfulness/breathing',
+          'Enjoy a glass of red wine if you\'d like',
+          'Same wake time + morning sunlight',
+          'All habits continue'
+        ]
+      },
+      {
+        name: 'Sunday',
+        badge: '🎉 Review',
+        tasks: [
+          'Review all 4 weeks — celebrate your progress!',
+          'Identify which habits felt easiest to maintain',
+          'Decide what to keep, adjust, or modify going forward',
+          'You\'ve built an excellent foundation — keep going!'
+        ]
+      }
+    ]
+  }
+};
+
+let activeWeek = 1;
+let checkboxStates = {};
+
+function switchWeek(weekNum) {
+  activeWeek = weekNum;
+  document.querySelectorAll('.week-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', i + 1 === weekNum);
+    tab.setAttribute('aria-selected', i + 1 === weekNum);
+  });
+  renderWeek(weekNum);
+}
+
+function renderWeek(weekNum) {
+  const week = weekData[weekNum];
+  let html = '<p class="week-theme">' + week.theme + '</p>';
+
+  week.days.forEach((day, dayIndex) => {
+    const dayId = 'w' + weekNum + 'd' + dayIndex;
+    html += '<div class="day-card" id="' + dayId + '">';
+    html += '<div class="day-header" onclick="toggleDay(\'' + dayId + '\')">';
+    html += '<div style="display:flex;align-items:center;gap:0.75rem;">';
+    html += '<span class="day-name">' + day.name + '</span>';
+    html += '<span class="day-badge">' + day.badge + '</span>';
+    html += '</div>';
+    html += '<span class="day-chevron">▾</span>';
+    html += '</div>';
+    html += '<div class="day-content"><div class="day-tasks">';
+
+    day.tasks.forEach((task, taskIndex) => {
+      const taskId = dayId + 't' + taskIndex;
+      const isChecked = checkboxStates[taskId] || false;
+      html += '<div class="task-item' + (isChecked ? ' checked' : '') + '">';
+      html += '<input type="checkbox" class="task-checkbox" id="' + taskId + '" ' + (isChecked ? 'checked' : '') + ' onchange="toggleTask(\'' + taskId + '\')">';
+      html += '<label class="task-label" for="' + taskId + '">' + task + '</label>';
+      html += '</div>';
+    });
+
+    html += '</div></div></div>';
+  });
+
+  document.getElementById('weekContent').innerHTML = html;
+}
+
+function toggleDay(dayId) {
+  const card = document.getElementById(dayId);
+  card.classList.toggle('expanded');
+}
+
+function toggleTask(taskId) {
+  const checkbox = document.getElementById(taskId);
+  checkboxStates[taskId] = checkbox.checked;
+  const taskItem = checkbox.closest('.task-item');
+  taskItem.classList.toggle('checked', checkbox.checked);
+}
+
+// ========== ACCORDION ==========
+function toggleAccordion(header) {
+  const item = header.closest('.accordion-item');
+  item.classList.toggle('expanded');
+}
+
+// ========== SMOOTH SCROLL NAV ==========
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+    // Update active state
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Update nav active state on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 100;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    if (scrollPos >= top && scrollPos < top + height) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+// Initialize
+renderWeek(1);
+</script>
+</body>
+</html>
